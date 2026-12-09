@@ -1,0 +1,10 @@
+[package]
+name = "nes-debug"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+nes-types = { path = "../nes-types" }
+nes-state = { path = "../nes-state" }
+nes-ips = { path = "../nes-ips" }

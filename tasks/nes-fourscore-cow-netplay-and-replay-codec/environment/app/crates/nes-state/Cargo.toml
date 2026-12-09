@@ -1,0 +1,13 @@
+[package]
+name = "nes-state"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+nes-types = { path = "../nes-types" }
+nes-cart = { path = "../nes-cart" }
+nes-ppu = { path = "../nes-ppu" }
+nes-apu = { path = "../nes-apu" }
+nes-dma = { path = "../nes-dma" }
+nes-cpu = { path = "../nes-cpu" }

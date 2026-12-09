@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/nes-types",
+    "crates/nes-cart",
+    "crates/nes-ppu",
+    "crates/nes-apu",
+    "crates/nes-dma",
+    "crates/nes-cpu",
+    "crates/nes-state",
+    "crates/nes-ips",
+    "crates/nes-debug",
+    "crates/nesctl",
+]
+
+[profile.release]
+opt-level = 3

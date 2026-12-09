@@ -1,0 +1,9 @@
+[package]
+name = "nes-apu"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+nes-types = { path = "../nes-types" }
+nes-blep = { path = "../nes-blep" }
