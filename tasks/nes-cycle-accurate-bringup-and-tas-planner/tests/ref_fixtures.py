@@ -271,6 +271,17 @@ fn main() {
             test_unseen_general_cartridge_solver();
             println!("GENERAL_SOLVER_OK");
         }
+        Some("solve-rom") => {
+            let rom_path = env::args().nth(2).expect("missing rom path");
+            let max_frames: usize = env::args().nth(3).expect("missing max_frames").parse().unwrap();
+            let beam: usize = env::args().nth(4).expect("missing beam").parse().unwrap();
+            let rom = std::fs::read(&rom_path).expect("failed to read unseen rom");
+            let rep = solve_cartridge(&rom, max_frames, beam)
+                .expect("solve_cartridge returned None on unseen held-out stage");
+            let p1: Vec<String> = rep.p1.iter().map(|b| b.to_string()).collect();
+            let p2: Vec<String> = rep.p2.iter().map(|b| b.to_string()).collect();
+            println!("REPLAY\t{}\t{}", p1.join(","), p2.join(","));
+        }
         _ => {
             test_unseen_dma_cpu_and_joypads();
             test_cow_snapshot_pool_600_sxrom_cap();
