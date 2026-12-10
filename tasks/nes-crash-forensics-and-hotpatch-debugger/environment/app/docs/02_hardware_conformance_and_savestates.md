@@ -33,7 +33,7 @@ The existing bus coordinator in `crates/nes-dma/src/lib.rs` (`Bus::step_one_cycl
   5. **APU (`nes-apu`):**
      - Pulse 1 uses one's-complement sweep negate (`period - delta - 1`); Pulse 2 uses two's-complement (`period - delta`).
      - Both Pulse channels mute unconditionally (`output = 0`) whenever `period < 8` **or** `(!sweep_negate && sweep_target > 0x7FF)`, **even when `sweep_enabled == false`**.
-     - Writing `$4017` with bit 7 set (`5-step` mode) immediately clocks both `quarter_frame()` and `half_frame()`.
+     - Writing `$4017` schedules a `3`-cycle (even) or `4`-cycle (odd) frame-counter reset delay (`pending_reset`); when bit 7 is set (`5-step` mode), it also immediately clocks both `quarter_frame()` and `half_frame()`.
 
 ## 2. Canonical `Nes::state_crc32(&self) -> u32`
 Compute `crc32_ieee` over the exact concatenation of:

@@ -32,7 +32,8 @@ COPY --chown=agent:agent app/Cargo.toml /app/Cargo.toml
 COPY --chown=agent:agent app/crates /app/crates
 RUN su agent -c "cargo test && cargo build --release"
 
-COPY --chown=agent:agent app/docs /app/docs
-COPY --chown=agent:agent app/roms /app/roms
-COPY --chown=agent:agent app/carts /app/carts
-RUN mkdir -p /app/replays && chown -R agent:agent /app/replays
+COPY --chown=root:root app/docs /app/docs
+COPY --chown=root:root app/roms /app/roms
+COPY --chown=root:root app/carts /app/carts
+RUN chmod -R a-w /app/docs /app/roms /app/carts && \
+    mkdir -p /app/replays && chown -R agent:agent /app/replays

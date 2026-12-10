@@ -1,6 +1,6 @@
 # Workspace Crate Architecture
 
-`/app` is a 10-crate Rust workspace (`edition = "2021"`, zero external crate dependencies):
+`/app` is a 10-crate Rust workspace (`edition = "2021"`, zero external crate dependencies; preserve all existing public types, signatures, and re-exports):
 
 1. `crates/nes-types`: Shared constants (`WIDTH = 256`, `HEIGHT = 240`, `PIXELS = 61440`), `Mirroring`, `BusMaster`, `CycleKind`, `CycleTrace`, `CpuBusOp`, `CpuDriver`, `PpuBusEventKind`, `PpuBusEvent`, `StateError`, `CodecError`, `fnv1a64`, and `crc32_ieee`.
 2. `crates/nes-cart`: iNES 1.0 & NES 2.0 loader supporting Mappers `0` (NROM), `1` (MMC1 + SXROM 32 KiB WRAM), `2` (UxROM), `3` (CNROM), `4` (MMC3 with `>= 8` low-dot PPU A12 filter), `7` (AxROM), `9` (MMC2), and `10` (MMC4).
