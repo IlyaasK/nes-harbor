@@ -35,3 +35,5 @@ RUN su agent -c "cargo test && cargo build --release"
 COPY --chown=root:root app/docs /app/docs
 COPY --chown=root:root app/roms /app/roms
 RUN chmod -R a-w /app/docs /app/roms
+
+USER agent

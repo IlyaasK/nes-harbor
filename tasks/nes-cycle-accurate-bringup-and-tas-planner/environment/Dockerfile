@@ -37,3 +37,5 @@ COPY --chown=root:root app/roms /app/roms
 COPY --chown=root:root app/carts /app/carts
 RUN chmod -R a-w /app/docs /app/roms /app/carts && \
     mkdir -p /app/replays && chown -R agent:agent /app/replays
+
+USER agent

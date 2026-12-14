@@ -38,3 +38,5 @@ COPY --chown=root:root app/incidents /app/incidents
 COPY --chown=root:root app/matches /app/matches
 RUN chmod -R a-w /app/docs /app/roms /app/incidents /app/matches && \
     mkdir -p /app/replays && chown -R agent:agent /app/replays
+
+USER agent

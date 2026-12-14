@@ -187,6 +187,7 @@ fn run_one(rom_path: &Path, frames: usize, p1_csv: &str, p2_csv: &str) {
     let ust = jit.peek(0x6000);
     let mut a_min = i16::MAX as i32;
     let mut a_max = i16::MIN as i32;
+    let mut sum_sq: f64 = 0.0;
     let mut n_samples = 0usize;
     let t0 = Instant::now();
     for _ in 0..frames {
@@ -195,6 +196,7 @@ fn run_one(rom_path: &Path, frames: usize, p1_csv: &str, p2_csv: &str) {
             let v = s as i32;
             if v < a_min { a_min = v; }
             if v > a_max { a_max = v; }
+            sum_sq += (v as f64) * (v as f64);
             n_samples += 1;
         }
         jit.audio().clear();
@@ -202,9 +204,10 @@ fn run_one(rom_path: &Path, frames: usize, p1_csv: &str, p2_csv: &str) {
     let secs = t0.elapsed().as_secs_f64().max(1e-9);
     let jit_fps = (frames as f64) / secs;
     let p2p = if n_samples > 0 { (a_max - a_min).max(0) } else { 0 };
+    let rms = if n_samples > 0 { (sum_sq / (n_samples as f64)).sqrt() } else { 0.0 };
     println!(
-        "{}\t{}\t{}\t{}\t{:016x}\t{:016x}\t{}\t{:.4}",
-        name, ust, jit.peek(0x6000), jit.cycles(), fnv1a64_u16_le(jit.frame()), jit.cpu_state_hash(), p2p, jit_fps
+        "{}\t{}\t{}\t{}\t{:016x}\t{:016x}\t{}\t{}\t{:.2}\t{:.4}",
+        name, ust, jit.peek(0x6000), jit.cycles(), fnv1a64_u16_le(jit.frame()), jit.cpu_state_hash(), p2p, n_samples, rms, jit_fps
     );
 }
 
@@ -246,6 +249,7 @@ fn run_single(rom_path: &Path, frames: usize, unlocks: Option<&[(u8, u8)]>) {
     let unlocked_st = nes.peek(0x6000);
     let mut a_min = i16::MAX as i32;
     let mut a_max = i16::MIN as i32;
+    let mut sum_sq: f64 = 0.0;
     let mut n_samples = 0usize;
     let t0 = Instant::now();
     for _ in 0..frames {
@@ -254,13 +258,15 @@ fn run_single(rom_path: &Path, frames: usize, unlocks: Option<&[(u8, u8)]>) {
             let v = s as i32;
             if v < a_min { a_min = v; }
             if v > a_max { a_max = v; }
+            sum_sq += (v as f64) * (v as f64);
             n_samples += 1;
         }
         nes.audio().clear();
     }
     let ref_step_fps = (frames as f64) / t0.elapsed().as_secs_f64().max(1e-9);
     let p2p = if n_samples > 0 { (a_max - a_min).max(0) } else { 0 };
-    println!("{}\t{}\t{}\t{}\t{:016x}\t{:016x}\t{}\t{:.4}", name, unlocked_st, nes.peek(0x6000), nes.bus.cycles, fhash(nes.frame()), nes.cpu_state_hash(), p2p, ref_step_fps);
+    let rms = if n_samples > 0 { (sum_sq / (n_samples as f64)).sqrt() } else { 0.0 };
+    println!("{}\t{}\t{}\t{}\t{:016x}\t{:016x}\t{}\t{}\t{:.2}\t{:.4}", name, unlocked_st, nes.peek(0x6000), nes.bus.cycles, fhash(nes.frame()), nes.cpu_state_hash(), p2p, n_samples, rms, ref_step_fps);
 }
 
 fn main() {

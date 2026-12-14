@@ -37,3 +37,5 @@ COPY --chown=root:root app/roms /app/roms
 COPY --chown=root:root app/crashes /app/crashes
 RUN chmod -R a-w /app/docs /app/roms /app/crashes && \
     mkdir -p /app/patches && chown -R agent:agent /app/patches
+
+USER agent
