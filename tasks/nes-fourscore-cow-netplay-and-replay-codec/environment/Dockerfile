@@ -33,10 +33,15 @@ COPY --chown=agent:agent app/crates /app/crates
 RUN su agent -c "cargo test && cargo build --release"
 
 COPY --chown=root:root app/docs /app/docs
+COPY --chown=root:root app/docs /opt/nes-assets/docs
 COPY --chown=root:root app/roms /app/roms
+COPY --chown=root:root app/roms /opt/nes-assets/roms
 COPY --chown=root:root app/incidents /app/incidents
+COPY --chown=root:root app/incidents /opt/nes-assets/incidents
 COPY --chown=root:root app/matches /app/matches
-RUN chmod -R a-w /app/docs /app/roms /app/incidents /app/matches && \
+COPY --chown=root:root app/matches /opt/nes-assets/matches
+RUN chmod -R a-w /app/docs /app/roms /app/incidents /app/matches /opt/nes-assets && \
+    find /opt/nes-assets -type d -exec chmod 0555 {} + && \
     mkdir -p /app/replays && chown -R agent:agent /app/replays
 
 USER agent

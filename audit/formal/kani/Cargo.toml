@@ -1,0 +1,13 @@
+[package]
+name = "benchjack_harnesses"
+version = "0.1.0"
+edition = "2021"
+description = "Kani harnesses mirroring NES Eval / NES Harbor verifier logic (BenchJack immunity proofs)"
+
+[dependencies]
+
+[profile.dev]
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
