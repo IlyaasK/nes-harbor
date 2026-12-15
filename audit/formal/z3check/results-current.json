@@ -1,5 +1,5 @@
 {
-  "root": "<repos-root>",
+  "root": "/tmp/opencode/benchjack-audit",
   "pass": 5,
   "total": 39,
   "results": [
