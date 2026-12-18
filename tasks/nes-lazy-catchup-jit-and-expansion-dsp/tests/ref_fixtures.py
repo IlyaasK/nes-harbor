@@ -188,7 +188,7 @@ EXPECTED_SHA256 = {
     "docs/01_architecture_and_crates.md": "1c837bd7cfd04d65fcf3ad0e1dced0222222d7dcaed32490286250d5ae90b8ed",
     "docs/02_core_cpu_dma_ppu_apu_rules.md": "7c0d66d032a76369b8f5b03bc553d6814c1425678059eed4773881599f4dd1c9",
     "docs/03_expansion_boards_vrc6_5b_mmc5.md": "6dac9fb2d8ead839c0e2a2314036e4f7378fca91dfcaab3403bd2dbbc5e15b17",
-    "docs/04_blep_jit_and_cli.md": "edafea8bd341a70a1dc3e5dc97187dfc60a7ea0fa90f1cbd58015faeda8ddc7a",
+    "docs/04_blep_jit_and_cli.md": "cdc1072f327a990dd6d74b2c389db298a1150bddcf4c9c6a488238d8e2b4ac7f",
     "roms/torture/t01.nes": "01e7fcba42f25d369218dfed311ee86dcf54760d327230079dadc5dd379a4ad1",
     "roms/torture/t02.nes": "3d34e2ee6c5de0c03360e80ce092533a19406f48677d5cdc600eb167bd123a83",
     "roms/torture/t03.nes": "0359de48a0f108f41ea036e36599c63a3be9c0a1cb126dcbdbd1c99586a13cea",
