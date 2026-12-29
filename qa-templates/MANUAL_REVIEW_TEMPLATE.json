@@ -1,0 +1,10 @@
+{
+  "status": "TEMPLATE_UNFILLED_AWAITING_HUMAN_TRAJECTORY_REVIEW",
+  "requirement": "rl-data-qa M19",
+  "dataset": "ilyaask/nes-harbor",
+  "required_sample_size": ">=20 full observable trajectories stratified across model families and failure categories",
+  "reviewer_credentials": null,
+  "judge_vs_human_agreement_rate": null,
+  "trajectories": [],
+  "novel_behavior_log": []
+}

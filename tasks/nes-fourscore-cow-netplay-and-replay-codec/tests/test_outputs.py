@@ -20,7 +20,7 @@ EXPECTED_SHA256 = {
     "docs/01_architecture_and_crates.md": "e46c1e4235bc4fbb8dfb69d6bd76c92f4072e1af4bd9211e36ad9d81a7bb4073",
     "docs/02_core_and_fourscore_multitap.md": "5c8b3fecd383eb065243b7c98054576c339ab77b3cefd2ee5369096159404f1e",
     "docs/03_savestate_crc_and_cow_ring.md": "a575e24d52bac31357c4d4c231fc3fa91745d286fd5ab346d56bfb1a1160b3cd",
-    "docs/04_netplay_replay_and_cli.md": "cf82da306eae452613990b4332b8592f86e73dfbf91d80bc75842fd29cdd9cce",
+    "docs/04_netplay_replay_and_cli.md": "9eef742ebf535fb8a334d438483fbda26d0a64c3956455358ab60d49c6ac6292",
     "roms/hw/h01.nes": "01e7fcba42f25d369218dfed311ee86dcf54760d327230079dadc5dd379a4ad1",
     "roms/hw/h02.nes": "3d34e2ee6c5de0c03360e80ce092533a19406f48677d5cdc600eb167bd123a83",
     "roms/hw/h03.nes": "0359de48a0f108f41ea036e36599c63a3be9c0a1cb126dcbdbd1c99586a13cea",

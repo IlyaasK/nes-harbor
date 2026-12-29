@@ -1,0 +1,4 @@
+component,path_or_origin,license,distributed_in_repo,notes
+nes-harbor tasks/verifiers/builders,tasks/ builder/ scripts/ audit/,MIT,yes,Original procedurally generated 6502 ROMs and Rust workspaces
+Ubuntu 24.04 base image,Dockerfiles (sha256-pinned),Ubuntu/GPL/MIT,no,Pulled during Docker image build
+Rust toolchain,Dockerfiles,MIT OR Apache-2.0,no,Installed offline in container image

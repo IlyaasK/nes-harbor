@@ -1,0 +1,16 @@
+{
+  "status": "TEMPLATE_UNFILLED_AWAITING_HUMAN_EXPERT_STUDY",
+  "requirement": "rl-data-qa M3",
+  "dataset": "ilyaask/nes-harbor",
+  "verifier_version_hash": "FILL_WITH_GIT_SHA",
+  "date_audited": null,
+  "annotator_count": 0,
+  "required_annotators": ">=3 independent domain experts",
+  "sample_size_target": "stratified PASS and FAIL rollouts (protocol nominal: 200 PASS + 200 FAIL where available)",
+  "fp_rate_overall_condition_verifier_pass": null,
+  "fn_rate_overall_condition_verifier_fail": null,
+  "verifier_human_kappa": null,
+  "human_human_kappa": null,
+  "ceiling_normalized_soundness_ratio": null,
+  "per_category": {}
+}
