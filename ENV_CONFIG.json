@@ -10,7 +10,8 @@
       "cargo",
       "rustc",
       "python3",
-      "ps"
+      "ps",
+      "timer"
     ],
     "task_cli_subcommands": {
       "nes-cycle-accurate-bringup-and-tas-planner": [

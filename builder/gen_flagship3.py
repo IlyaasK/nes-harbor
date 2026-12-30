@@ -1095,7 +1095,7 @@ user = "root"
 
 [agent]
 timeout_sec = 5400.0
-user = "agent"
+user = "dev"
 
 [environment]
 build_timeout_sec = 600.0

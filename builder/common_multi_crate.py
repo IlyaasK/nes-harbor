@@ -1549,22 +1549,22 @@ def make_layered_dockerfile(
         '    echo "${sha256}  /usr/local/bin/claude" | sha256sum -c -; \\',
         "    chmod 0755 /usr/local/bin/claude",
         "",
-        "RUN useradd --create-home --shell /bin/bash agent",
+        "RUN (id -u ubuntu >/dev/null 2>&1 && usermod -l dev -d /home/dev -m ubuntu && groupmod -n dev ubuntu || useradd -m -u 1000 -s /bin/bash dev)",
         "",
         "WORKDIR /app",
-        "RUN chown agent:agent /app",
+        "RUN chown dev:dev /app",
         "",
-        "COPY --chown=agent:agent app/Cargo.toml /app/Cargo.toml",
-        "COPY --chown=agent:agent app/crates /app/crates",
-        'RUN su agent -c "cargo test && cargo build --release"',
+        "COPY --chown=dev:dev app/Cargo.toml /app/Cargo.toml",
+        "COPY --chown=dev:dev app/crates /app/crates",
+        'RUN su dev -c "cargo test && cargo build --release"',
         "",
-        "COPY --chown=agent:agent app/docs /app/docs",
+        "COPY --chown=dev:dev app/docs /app/docs",
     ]
     for fd in fixture_dirs:
-        lines.append(f"COPY --chown=agent:agent app/{fd} /app/{fd}")
+        lines.append(f"COPY --chown=dev:dev app/{fd} /app/{fd}")
     if empty_agent_dirs:
         joined = " ".join(f"/app/{d}" for d in empty_agent_dirs)
-        lines.append(f"RUN mkdir -p {joined} && chown -R agent:agent {joined}")
+        lines.append(f"RUN mkdir -p {joined} && chown -R dev:dev {joined}")
     lines.append("")
     return "\n".join(lines)
 

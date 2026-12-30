@@ -930,11 +930,14 @@ def run_trial_in_container(
             image, "sleep", "infinity",
         ])
 
+        u_probe = run(["docker", "exec", "-u", "root", cname, "sh", "-c", "id -u dev >/dev/null 2>&1 && echo dev || echo agent"], check=False)
+        work_user = (u_probe.stdout or "").strip() or "dev"
+
         if setup_script_path is not None:
             run(["docker", "cp", str(setup_script_path), f"{cname}:/tmp/agent_setup.sh"])
             run(["docker", "exec", "-u", "root", cname, "chmod", "0755", "/tmp/agent_setup.sh"])
             setup_res = run(
-                ["docker", "exec", "-u", "agent", "-w", "/app", cname, "bash", "/tmp/agent_setup.sh"],
+                ["docker", "exec", "-u", work_user, "-w", "/app", cname, "bash", "/tmp/agent_setup.sh"],
                 check=False,
                 timeout=timeout,
             )
@@ -945,7 +948,7 @@ def run_trial_in_container(
                 )
         elif setup_as_agent:
             setup_res = run(
-                ["docker", "exec", "-u", "agent", "-w", "/app", cname, "bash", "-lc", "set -euo pipefail\n" + setup_as_agent],
+                ["docker", "exec", "-u", work_user, "-w", "/app", cname, "bash", "-lc", "set -euo pipefail\n" + setup_as_agent],
                 check=False,
                 timeout=timeout,
             )
