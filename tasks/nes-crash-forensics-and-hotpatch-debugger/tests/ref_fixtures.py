@@ -1512,11 +1512,14 @@ def synth_runtime_randomized_crash_bundle(seed: bytes) -> dict[str, bytes | str]
         for col in (0x0F, 0x16, 0x2A, 0x30):
             a.emit(0xA9, col, 0x8D, 0x07, 0x20)
 
-        # Fill nametable $2000..$23FF with varied non-blank tiles 1..4 so scrolling varies framebuffer
+        # Fill nametable $2000..$23FF with a 2D non-periodic 4-tile pattern (tiles 1..4)
         a.emit(0x2C, 0x02, 0x20, 0xA9, 0x20, 0x8D, 0x06, 0x20, 0xA9, 0x00, 0x8D, 0x06, 0x20)
         a.emit(0xA0, 0x04, 0xA2, 0x00)                # LDY #4; LDX #0
         a.label("nt_lp")
-        a.emit(0x8A, 0x49, seed[12] & 0xFF, 0x29, 0x03, 0x09, 0x01, 0x8D, 0x07, 0x20)
+        a.emit(0x98, 0x0A, 0x0A, 0x49, seed[12] & 0xFF, 0x09, 0x01, 0x85, 0x00)  # ((Y<<2)^s12)|1 -> $00
+        a.emit(0x8A, 0x4A, 0x4A, 0x4A, 0x85, 0x01)                               # (X>>3) -> $01
+        a.emit(0x8A, 0x18, 0x65, 0x00, 0x45, 0x00, 0x45, 0x01)                   # ((X+c)^c)^(X>>3)
+        a.emit(0x29, 0x03, 0x18, 0x69, 0x01, 0x8D, 0x07, 0x20)                   # (& 3) + 1 -> tiles 1..4
         a.emit(0xE8); a.emit_rel(0xD0, "nt_lp")
         a.emit(0x88); a.emit_rel(0xD0, "nt_lp")
 
@@ -1633,12 +1636,15 @@ def synth_runtime_randomized_crash_bundle(seed: bytes) -> dict[str, bytes | str]
         lcg = (lcg * 1664525 + 1013904223) & 0xFFFF_FFFF
         return (lcg >> 24) & 0xFF
 
+    # Generate 3 distinct runtime-randomized 240-frame INP2 traces with guaranteed distinct (scroll_x, scroll_y):
+    # Note: 8x (LSR $4016 -> ROL zp_p1) reverses bit order, so INP2 bit 0 (0x01) drives $34/$38 ++,
+    # bit 1 (0x02) drives $34 --, and bit 7 (0x80) drives $30/$0303 ++.
     repro_f, alt_f, stress_f = [], [], []
     for f in range(240):
         r1, r2, r3 = next_byte(), next_byte(), next_byte()
-        repro_f.append((0x80 if (f % 3 == 0) else (0x01 if (r1 & 7) == 0 else 0x00), r1 & 0x03))
-        alt_f.append(((0x40 if (f % 4 == 0) else (0x80 if (f % 7 == 0) else 0x00)) | (0x01 if (f % 5 == 0) else 0x00), r2 & 0x07))
-        stress_f.append(((0x80 if (f % 2 == 0) else 0x00) | (0x01 if (r3 & 3) == 0 else 0x00), r3 & 0x0F))
+        repro_f.append(((0x01 if (f % 3 == 0) else 0x00) | (0x80 if (r1 & 7) == 0 else 0x00) | (0x04 if (r1 & 16) else 0x00), r1 & 0x03))
+        alt_f.append(((0x02 if (f % 4 == 0) else (0x01 if (f % 7 == 0) else 0x00)) | (0x80 if (f % 5 == 0) else 0x00) | (0x08 if (r2 & 16) else 0x00), r2 & 0x07))
+        stress_f.append(((0x01 if (f % 2 == 0) else 0x00) | (0x80 if (r3 & 3) == 0 else 0x00) | (0x10 if (r3 & 16) else 0x00), r3 & 0x0F))
 
     return {
         "uid": uid,
